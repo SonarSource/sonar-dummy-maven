@@ -33,7 +33,3 @@ repos:
     hooks:
       - id: check-github-workflows
       - id: check-renovate
-  - repo: https://github.com/hadolint/hadolint
-    rev: 80e0d3d0c58dcdcbced97854ab7c5cf00a5f1a86  # frozen: v2.13.0-beta
-    hooks:
-      - id: hadolint

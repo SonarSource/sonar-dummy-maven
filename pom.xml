@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.sonarsource.parent</groupId>
+    <artifactId>parent</artifactId>
+    <version>88.0.0.3367</version>
+  </parent>
+
+  <groupId>org.sonarsource.dummy</groupId>
+  <artifactId>dummy-maven</artifactId>
+  <version>16.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>SonarSource :: dummy-maven</name>
+  <description>dummy project</description>
+  <url>https://github.com/SonarSource/sonar-dummy-maven</url>
+  <inceptionYear>2014</inceptionYear>
+
+  <licenses>
+    <license>
+      <name>SSALv1</name>
+      <url>https://sonarsource.com/license/ssal/</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <id>sonarsource</id>
+      <name>SonarSource Team</name>
+      <organization>SonarSource</organization>
+      <organizationUrl>https://www.sonarsource.com</organizationUrl>
+    </developer>
+  </developers>
+
+  <properties>
+    <sonar.organization>sonarsource</sonar.organization>
+    <sonar.projectKey>SonarSource_sonar-dummy-maven-enterprise</sonar.projectKey>
+    <artifactsToPublish>${project.groupId}:sonar-dummy-maven-plugin:jar</artifactsToPublish>
+    <gitRepositoryName>sonar-dummy-maven-enterprise</gitRepositoryName>
+  </properties>
+
+  <issueManagement>
+    <system>JIRA</system>
+    <url>https://jira.sonarsource.com/browse/TP</url>
+  </issueManagement>
+
+  <scm>
+    <connection>scm:git:git@github.com:SonarSource/sonar-dummy-maven.git</connection>
+    <developerConnection>scm:git:git@github.com:SonarSource/sonar-dummy-maven.git</developerConnection>
+    <url>https://github.com/SonarSource/sonar-dummy-maven</url>
+    <tag>HEAD</tag>
+  </scm>
+
+  <modules>
+    <module>sonar-dummy-maven-commons</module>
+    <module>sonar-dummy-maven-plugin</module>
+  </modules>
+
+  <profiles>
+    <profile>
+      <id>private</id>
+      <activation>
+        <property>
+          <name>!env.IS_COMMUNITY</name>
+        </property>
+      </activation>
+      <modules>
+        <module>private</module>
+      </modules>
+    </profile>
+  </profiles>
+
+</project>
