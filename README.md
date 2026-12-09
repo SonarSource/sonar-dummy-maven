@@ -1,6 +1,10 @@
-# sonar-dummy-maven
+# Sonar Dummy Maven
+
+## Overview
 
 A sample project used for showcase and testing purposes
+
+## Repository synchronization
 
 This project uses **Maven** and is the public part sync
 of [sonar-dummy-maven-enterprise](https://github.com/SonarSource/sonar-dummy-maven-enterprise) private repository.
